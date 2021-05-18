@@ -18,7 +18,7 @@
 This module is an extension of **[`discord.js`](https://discordjs.guide/)**, so the internal behavior (methods, properties, ...) is the same.
 
 ## ☎️ Need help?
-**[Simply join the Discord server](https://discord.gg/VDjwu8E)**
+**[Join our Discord server](https://discord.gg/VDjwu8E)**
 
 **[View Example Projects](https://github.com/OwenCalvin/discord.ts/tree/master/examples)**
 
