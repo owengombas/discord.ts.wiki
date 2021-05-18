@@ -20,7 +20,9 @@ This module is an extension of **[`discord.js`](https://discordjs.guide/)**, so 
 ## ☎️ Need help?
 **[Simply join the Discord server](https://discord.gg/VDjwu8E)**
 
-You can also find help with the [different projects that use discord.ts](https://github.com/OwenCalvin/discord.ts/network/dependents?package_id=UGFja2FnZS00Njc1MzYwNzU%3D) and in the [examples folder](https://github.com/OwenCalvin/discord.ts/tree/master/examples)
+**[View Example Projects]https://github.com/OwenCalvin/discord.ts/tree/master/examples**
+
+**[View other projects that use Discord.ts](https://github.com/OwenCalvin/discord.ts/network/dependents?package_id=UGFja2FnZS00Njc1MzYwNzU%3D)**
 
 ## 💾 Installation
 Use [`npm`](https://www.npmjs.com/package/@typeit/discord) or `yarn` to install `@typeit/discord` with `discord.js`:
