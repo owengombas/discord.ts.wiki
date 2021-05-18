@@ -1,4 +1,3 @@
-### Client payload injection
 For each event a list of arguments is injected in your decorated method, you can type this list thanks to the `ArgsOf<Event>` type provided by `discord.ts`.
 You also receive other useful arguments after that:
 1. The event payload (`ArgsOf<Event>`)
