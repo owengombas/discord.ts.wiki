@@ -20,7 +20,7 @@ This module is an extension of **[`discord.js`](https://discordjs.guide/)**, so 
 ## ☎️ Need help?
 **[Simply join the Discord server](https://discord.gg/VDjwu8E)**
 
-**[View Example Projects]https://github.com/OwenCalvin/discord.ts/tree/master/examples**
+**[View Example Projects](https://github.com/OwenCalvin/discord.ts/tree/master/examples)**
 
 **[View other projects that use Discord.ts](https://github.com/OwenCalvin/discord.ts/network/dependents?package_id=UGFja2FnZS00Njc1MzYwNzU%3D)**
 
