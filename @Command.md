@@ -76,3 +76,141 @@ abstract class AppDiscord {
   }
 }
 ```
+### Dynamic Values
+Okay but what if my prefix or my command name of my `@Discord` / `@Command` decorators depends on external datas? Well you can specify a function that will be executed when a command is executed to verify the origin and return the correct value.  
+
+You receive the `Message` as the first argument and the `Client` instance as the second one.
+
+> This is also applied to `@ComputedRules`
+
+```typescript
+// If the message has been sent in the guild with
+// the name MyGuildName the prefix "." will be considered
+// otherwise the prefix "$" will trigger the action.
+async function prefixBehaviour(message: Message, client: Client) {
+  if (message.guild.name === "MyGuildName") {
+    return ".";
+  }
+  return "$";
+}
+
+@Discord(prefixBehaviour)
+abstract class AppDiscord {
+  @Command("hello")
+  private hello(message: CommandMessage) {
+    // ...
+  }
+}
+```
+
+With a dynamic command name:
+> May be for a very specific use case
+```typescript
+// If the message has been sent in the guild with
+// the name MyGuildName the prefix "." will be considered
+// otherwise the prefix "$" will trigger the action.
+async function prefixBehaviour(message: Message, client: Client) {
+  if (message.guild.name === "MyGuildName") {
+    return ".";
+  }
+  return "$";
+}
+
+// The command name will be yo if the message is "hello"
+async function commandName(message: Message, client: Client) {
+  if (message.content === "hello") {
+    return "yo";
+  }
+  return "hello";
+}
+
+
+@Discord(prefixBehaviour)
+abstract class AppDiscord {
+  @Command(commandName)
+  private hello(message: CommandMessage) {
+    // ...
+  }
+}
+```
+
+### Command directory pattern
+> [Example](https://github.com/OwenCalvin/discord.ts/tree/master/examples/commands-dir)  
+
+If you have a directory pattern that looks like this:
+```sh
+Main.ts
+DiscordApp.ts
+commands
+- Ping.ts
+- Hello.ts
+- Blabla.ts
+events
+- MessageDelete.ts
+```
+
+You should use the `import` parameter for the `@Discord` decorator.
+Here, all the elements will be injected into this Discord class instance.
+```typescript
+import * as Path from "path";
+import {
+  Discord,
+  CommandNotFound
+} from "@typeit/discord";
+
+// The prefix will be applied to the imported commands
+@Discord("!", {
+  import: [
+    Path.join(__dirname,  "commands", "*.ts"),
+    Path.join(__dirname,  "events", "*.ts")
+    // You can also specify the class directly here if you don't want to use a glob
+  ]
+})
+export abstract class DiscordApp {
+  // This command not found is triggered
+  @CommandNotFound()
+  notFoundA(command: CommandMessage) {
+    command.reply("Command not found");
+  }
+}
+```
+
+Here is an example of what your command file should look like:
+*Bye.ts*
+```typescript
+import {
+  Command,
+  CommandMessage
+} from "@typeit/discord";
+
+// Do not have to decorate the class with @Discord
+// It applied the parameters of the @Discord decorator that imported it
+export abstract class Bye {
+  @Command("bye")
+  async bye(command: CommandMessage) {
+    command.reply("Bye!");
+  }
+
+  @Command("ciao")
+  async ciao(command: CommandMessage) {
+    command.reply("Ciao!");
+  }
+}
+```
+
+*MessageDelete.ts*
+```typescript
+import {
+  On,
+  ArgsOf
+} from "@typeit/discord";
+
+// Do not have to decorate the class with @Discord
+// It applied the parameters of the @Discord decorator that imported it
+export abstract class MessageDelete {
+  @On("messageDelete")
+  async onMessageDelete([message]: ArgsOf<"messageDelete">) {
+    message.reply("Bye!");
+  }
+}
+```
