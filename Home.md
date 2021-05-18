@@ -18,13 +18,13 @@
 This module is an extension of **[`discord.js`](https://discordjs.guide/)**, so the internal behavior (methods, properties, ...) is the same.
 
 ## ☎️ Need help?
-**[Join our Discord server](https://discord.gg/VDjwu8E)**
+[Join our Discord server](https://discord.gg/VDjwu8E)
 
-**[View Example Projects](https://github.com/OwenCalvin/discord.ts/tree/master/examples)**
+[View Example Projects](https://github.com/OwenCalvin/discord.ts/tree/master/examples)
 
-**[View Discord.js Docs](https://discord.js.org/#/docs/main/stable/general/welcome)**
+[View Discord.js Docs](https://discord.js.org/#/docs/main/stable/general/welcome)
 
-**[View other projects that use Discord.ts](https://github.com/OwenCalvin/discord.ts/network/dependents?package_id=UGFja2FnZS00Njc1MzYwNzU%3D)**
+[View other projects that use Discord.ts](https://github.com/OwenCalvin/discord.ts/network/dependents?package_id=UGFja2FnZS00Njc1MzYwNzU%3D)
 
 ## 💾 Installation
 Use [`npm`](https://www.npmjs.com/package/@typeit/discord) or `yarn` to install `@typeit/discord` with `discord.js`:
