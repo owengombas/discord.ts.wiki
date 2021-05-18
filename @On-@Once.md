@@ -17,7 +17,7 @@ abstract class AppDiscord {
   }
 
   @Once("ready")
-  private onMessageDelete() {
+  private onReady() {
     // ...
   }
 }
